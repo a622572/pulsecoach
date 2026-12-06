@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.a622572.trener'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.a622572.trener'
+        minSdk 24
+        targetSdk 30
+        versionCode 1
+        versionName '0.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
