@@ -52,15 +52,16 @@ public class CoachService extends Service {
     // границы зон пульса; считаются из plan.json ("hr_max" или "zones"), по умолчанию 60/70/80/90 % от 190
     static volatile int Z1 = 114, Z2 = 133, Z3 = 152, ZMAX = 171;
     static void loadZones(Context c) { int[] z = Plan.zones(c); Z1 = z[0]; Z2 = z[1]; Z3 = z[2]; ZMAX = z[3]; }
-    static String zText1() { return "Зона 1   до " + Z2; }
-    static String zText2() { return "Зона 2   " + Z2 + "–" + (Z3 - 1); }
-    static String zText3() { return "Зона 3   " + Z3 + "–" + ZMAX; }
+    static String zText1() { return L.t("Зона 1   до ", "Zone 1   below ") + Z2; }
+    static String zText2() { return L.t("Зона 2   ", "Zone 2   ") + Z2 + "–" + (Z3 - 1); }
+    static String zText3() { return L.t("Зона 3   ", "Zone 3   ") + Z3 + "–" + ZMAX; }
     static final int WORK_N = 5, WORK_SEC = 180, REST_SEC = 120, WARM_SEC = 8 * 60, COOL_SEC = 5 * 60, PREP_SEC = 12;
     static final String[] PROGRAMS = {"Тест скоростей", "Спокойный 45", "Интервалы " + WORK_N + "×3", "Калибровка"};
     // выбора на экране нет — программу на день задаёт plan.json (0 тест, 1 спокойный, 2 интервалы, 3 калибровка)
     static volatile int programIdx = 0;
-    static volatile String ivName = PROGRAMS[2];   // число повторов из plan.json ("work_n")
-    static String programName() { return programIdx == 2 ? ivName : PROGRAMS[programIdx]; }
+    static volatile int ivN = WORK_N;   // число повторов из plan.json ("work_n")
+    static final String[] PROGRAMS_EN = {"Speed test", "Easy 45", "", "Calibration"};
+    static String programName() { return programIdx == 2 ? L.t("Интервалы ", "Intervals ") + ivN + "×3" : L.t(PROGRAMS[programIdx], PROGRAMS_EN[programIdx]); }
 
     enum Kind { WARM, WORK, REST, COOL, STEADY, SPEED }
     static class Phase {
@@ -72,7 +73,7 @@ public class CoachService extends Service {
     }
     /** Ступенька теста: скорость дорожки задаёт «Тренер». */
     static Phase step(String n, float v, int sec) {
-        Phase p = new Phase(Kind.SPEED, n, sec, 0, 999, 0, "скорость " + sp(v) + " км/ч");
+        Phase p = new Phase(Kind.SPEED, n, sec, 0, 999, 0, L.t("скорость ", "speed ") + sp(v) + L.t(" км/ч", " km/h"));
         p.speed = v; return p;
     }
     /** 8 -> «8», 8.5 -> «8,5» */
@@ -87,16 +88,16 @@ public class CoachService extends Service {
         for (int i = from; i < plan.size(); i++) left += plan.get(i).dur;
         totalLeft = left;
         Phase nx = from < plan.size() ? plan.get(from) : null;
-        if (nx == null) { next1 = "дальше: <b>конец тренировки</b>"; next2 = ""; nextZone = 0; return; }
+        if (nx == null) { next1 = L.t("дальше: <b>конец тренировки</b>", "next: <b>end of workout</b>"); next2 = ""; nextZone = 0; return; }
         if (nx.kind == Kind.SPEED) {
-            next1 = "дальше: <b>" + sp(nx.speed) + " км/ч · " + mmss(nx.dur) + "</b>";
+            next1 = L.t("дальше: <b>", "next: <b>") + sp(nx.speed) + L.t(" км/ч · ", " km/h · ") + mmss(nx.dur) + "</b>";
             StringBuilder b = new StringBuilder();
-            for (int i = from + 1, k = 0; i < plan.size() && k < 4; i++, k++) b.append(k == 0 ? "потом " : " · ").append(sp(plan.get(i).speed));
+            for (int i = from + 1, k = 0; i < plan.size() && k < 4; i++, k++) b.append(k == 0 ? L.t("потом ", "then ") : " · ").append(sp(plan.get(i).speed));
             next2 = b.toString(); nextZone = 0;
         } else {
-            String nm = nx.kind == Kind.WORK ? "Работа" : nx.name;
-            next1 = "дальше: <b>" + nm + " " + mmss(nx.dur) + "</b>";
-            next2 = nx.zoneText.replaceAll("\\s{2,}", " · ").replace("Зона", "зона"); nextZone = nx.zone;
+            String nm = nx.kind == Kind.WORK ? L.t("Работа", "Work") : nx.name;
+            next1 = L.t("дальше: <b>", "next: <b>") + nm + " " + mmss(nx.dur) + "</b>";
+            next2 = nx.zoneText.replaceAll("\\s{2,}", " · ").replace(L.t("Зона", "Zone"), L.t("зона", "zone")); nextZone = nx.zone;
         }
     }
 
@@ -112,12 +113,12 @@ public class CoachService extends Service {
             Phase p = plan.get(i); planned += p.dur;
             boolean done = finished || i < phaseIdx;
             if (p.kind == Kind.WORK) { works++; if (done) worksDone++; }
-            if (p.kind == Kind.SPEED && p.name.startsWith("Ступен")) { steps++; if (done) stepsDone++; }
+            if (p.kind == Kind.SPEED && (p.nx.startsWith("nx_step") || "nx_last".equals(p.nx))) { steps++; if (done) stepsDone++; }
         }
         resSec = totalSec; resAvg = hrCnt > 0 ? (int) (hrSum / hrCnt) : 0; resMax = hrMaxV;
         resKm = kmAny ? (float) km : -1; resZone = zoneSec.clone();
-        if (works > 0) { resLabel = "Интервалы"; resDone = worksDone; resOf = works; }
-        else if (steps > 0) { resLabel = "Ступеньки"; resDone = stepsDone; resOf = steps; }
+        if (works > 0) { resLabel = L.t("Интервалы", "Intervals"); resDone = worksDone; resOf = works; }
+        else if (steps > 0) { resLabel = L.t("Ступеньки", "Steps"); resDone = stepsDone; resOf = steps; }
         else { resLabel = ""; }
         // звёзды: весь план — 3 (на интервалах ещё и работа в зоне 3 хотя бы наполовину), больше 60% времени — 2, иначе 1 «за участие»
         if (finished) resStars = (works > 0 && workSec > 0 && workZ3 * 2 < workSec) ? 2 : 3;
@@ -131,7 +132,7 @@ public class CoachService extends Service {
     static volatile boolean alive = false, programOn = false, paused = false;
     static volatile int hr = 0, prepLeft = -1, phaseLeft = 0, targetZone = 0, totalSec = 0;
     static volatile long lastHrAt = 0;
-    static volatile String phaseName = "", zoneText = "", sensorState = "пульс: ищу", lastSaid = "";
+    static volatile String phaseName = "", zoneText = "", sensorState = L.t("пульс: ищу", "HR: searching"), lastSaid = "";
     static volatile int[] zoneSec = new int[4];
     static CoachService instance;
 
@@ -147,6 +148,7 @@ public class CoachService extends Service {
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         instance = this;
+        L.update(this);
         String mode = intent != null ? intent.getStringExtra("mode") : null;
         if ("exit".equals(mode)) {   // ВЫЙТИ: закрыть без изменений в плане
             if (alive) stopAll(); else { stopForeground(true); stopSelf(); }
@@ -173,7 +175,7 @@ public class CoachService extends Service {
         int pr0 = Plan.run(this); if (pr0 >= 0) programIdx = pr0;
         buildPlan();
         programOn = false; paused = false; prepLeft = -1; phaseIdx = -1; hr = 0; zoneSec = new int[4];
-        phaseName = programName(); zoneText = "нажми ПУСК"; targetZone = 0; phaseLeft = 0;
+        phaseName = programName(); zoneText = L.t("нажми ПУСК", "press START"); targetZone = 0; phaseLeft = 0;
         hrAnn = false; footAnn = false; footWasLive = false;
         sensorsOn = false;
         if (Plan.stage(this) <= 1) ensureSensors();   // в силовых датчики не нужны
@@ -197,41 +199,41 @@ public class CoachService extends Service {
         plan.clear();
         loadZones(this);
         if (programIdx == 0) {   // тест по скоростям: разминка шагом, лестница вверх 5–10,4, отдых 6,2, контроль вниз, заминка
-            plan.add(step("Разминка шагом", 4.5f, 4 * 60).nx("nx_warm0"));
+            plan.add(step(L.t("Разминка шагом", "Walking warm-up"), 4.5f, 4 * 60).nx("nx_warm0"));
             int n = 0;
-            for (int t = 50; t <= 100; t += 5) { n++; plan.add(step("Ступенька " + n, t / 10f, 90).nx("nx_step_" + n)); }
-            plan.add(step("Ступенька " + (++n), 10.4f, 90).nx("nx_last"));
-            plan.add(step("Отдых", 6.2f, 3 * 60).nx("nx_rest0"));
-            plan.add(step("Контроль 1/3", 9.5f, 90).nx("nx_control"));
-            plan.add(step("Контроль 2/3", 8.5f, 90).nx("nx_control"));
-            plan.add(step("Контроль 3/3", 7.5f, 90).nx("nx_control"));
-            plan.add(step("Заминка", 4.5f, 5 * 60).nx("nx_cool0"));
+            for (int t = 50; t <= 100; t += 5) { n++; plan.add(step(L.t("Ступенька ", "Step ") + n, t / 10f, 90).nx("nx_step_" + n)); }
+            plan.add(step(L.t("Ступенька ", "Step ") + (++n), 10.4f, 90).nx("nx_last"));
+            plan.add(step(L.t("Отдых", "Rest"), 6.2f, 3 * 60).nx("nx_rest0"));
+            plan.add(step(L.t("Контроль 1/3", "Control 1/3"), 9.5f, 90).nx("nx_control"));
+            plan.add(step(L.t("Контроль 2/3", "Control 2/3"), 8.5f, 90).nx("nx_control"));
+            plan.add(step(L.t("Контроль 3/3", "Control 3/3"), 7.5f, 90).nx("nx_control"));
+            plan.add(step(L.t("Заминка", "Cool-down"), 4.5f, 5 * 60).nx("nx_cool0"));
             return;
         }
         if (programIdx == 3) {   // калибровка: разминка 4 мин на 5; 10 ступеней по 3 мин 6,0→10,5; отдых 3 мин 6,2; заминка 5 мин. Защиты по пульсу нет
-            plan.add(step("Разминка", 5.0f, 4 * 60).nx("nx_warm0"));
-            for (int i = 1; i <= 10; i++) plan.add(step("Ступень " + i + "/10", 5.5f + 0.5f * i, 3 * 60).nx(i == 10 ? "nx_last" : "nx_step_" + i));
-            plan.add(step("Отдых", 6.2f, 3 * 60).nx("nx_rest0"));
-            plan.add(step("Заминка", 5.0f, 5 * 60).nx("nx_cool0"));
+            plan.add(step(L.t("Разминка", "Warm-up"), 5.0f, 4 * 60).nx("nx_warm0"));
+            for (int i = 1; i <= 10; i++) plan.add(step(L.t("Ступень ", "Step ") + i + "/10", 5.5f + 0.5f * i, 3 * 60).nx(i == 10 ? "nx_last" : "nx_step_" + i));
+            plan.add(step(L.t("Отдых", "Rest"), 6.2f, 3 * 60).nx("nx_rest0"));
+            plan.add(step(L.t("Заминка", "Cool-down"), 5.0f, 5 * 60).nx("nx_cool0"));
             return;
         }
         // скорости из plan.json ("speeds"), иначе значения по умолчанию
         float vWarm = Plan.speed(this, "warm", 6.5f), vSteady = Plan.speed(this, "steady", 8.0f), vWork = Plan.speed(this, "work", 9.5f),
               vRest = Plan.speed(this, "rest", 6.2f), vCool = Plan.speed(this, "cool", 5.0f);
         if (programIdx == 1) {   // спокойный: разминка 5, зона 2 35 мин, заминка 5
-            plan.add(new Phase(Kind.WARM, "Разминка", 5 * 60, 0, Z2, 1, zText1()).v(vWarm).nx("nx_warm"));
-            plan.add(new Phase(Kind.STEADY, "Основная часть", 35 * 60, Z2, Z3 - 1, 2, zText2()).v(vSteady).nx("nx_steady"));
-            plan.add(new Phase(Kind.COOL, "Заминка", 5 * 60, 0, Z2, 1, zText1()).v(vCool).nx("nx_cool"));
+            plan.add(new Phase(Kind.WARM, L.t("Разминка", "Warm-up"), 5 * 60, 0, Z2, 1, zText1()).v(vWarm).nx("nx_warm"));
+            plan.add(new Phase(Kind.STEADY, L.t("Основная часть", "Main set"), 35 * 60, Z2, Z3 - 1, 2, zText2()).v(vSteady).nx("nx_steady"));
+            plan.add(new Phase(Kind.COOL, L.t("Заминка", "Cool-down"), 5 * 60, 0, Z2, 1, zText1()).v(vCool).nx("nx_cool"));
             return;
         }
         int wn = Plan.workN(this, WORK_N);
-        ivName = "Интервалы " + wn + "×3";
-        plan.add(new Phase(Kind.WARM, "Разминка", WARM_SEC, 0, Z2, 1, zText1()).v(vWarm).nx("nx_warm"));
+        ivN = wn;
+        plan.add(new Phase(Kind.WARM, L.t("Разминка", "Warm-up"), WARM_SEC, 0, Z2, 1, zText1()).v(vWarm).nx("nx_warm"));
         for (int i = 1; i <= wn; i++) {
-            plan.add(new Phase(Kind.WORK, "Работа " + i + "/" + wn, WORK_SEC, Z3, ZMAX, 3, zText3()).v(vWork).nx("nx_work"));
-            if (i < wn) plan.add(new Phase(Kind.REST, "Отдых", REST_SEC, 0, Z2, 1, zText1()).v(vRest).nx("nx_rest"));
+            plan.add(new Phase(Kind.WORK, L.t("Работа ", "Work ") + i + "/" + wn, WORK_SEC, Z3, ZMAX, 3, zText3()).v(vWork).nx("nx_work"));
+            if (i < wn) plan.add(new Phase(Kind.REST, L.t("Отдых", "Rest"), REST_SEC, 0, Z2, 1, zText1()).v(vRest).nx("nx_rest"));
         }
-        plan.add(new Phase(Kind.COOL, "Заминка", COOL_SEC, 0, Z2, 1, zText1()).v(vCool).nx("nx_cool"));
+        plan.add(new Phase(Kind.COOL, L.t("Заминка", "Cool-down"), COOL_SEC, 0, Z2, 1, zText1()).v(vCool).nx("nx_cool"));
     }
 
     void go() {
@@ -255,7 +257,7 @@ public class CoachService extends Service {
         hrAnn = true; footAnn = true;
         say("prep");
         prepLeft = PREP_SEC;
-        phaseName = "Подготовка"; zoneText = programName(); targetZone = 0;
+        phaseName = L.t("Подготовка", "Get ready"); zoneText = programName(); targetZone = 0;
         resultsOn = false; calcNext();
     }
 
@@ -311,7 +313,7 @@ public class CoachService extends Service {
         try (FileWriter w = new FileWriter(new File(getExternalFilesDir(null), "morning.csv"), true)) {
             w.write(when + "," + restHr + "," + String.format(Locale.US, "%.1f", rmssd) + "," + c.size() + "," + r.size() + "\n");
         } catch (Exception ignored) {}
-        measResult = String.format(new Locale("ru"), "пульс покоя %d · RMSSD %.0f мс", restHr, rmssd);
+        measResult = String.format(new Locale("ru"), L.t("пульс покоя %d · RMSSD %.0f мс", "resting HR %d · RMSSD %.0f ms"), restHr, rmssd);
         Plan.setMorningDone(this);
         say("m_done");
     }
@@ -338,7 +340,7 @@ public class CoachService extends Service {
             h.postDelayed(this, 1000);
             long now = System.currentTimeMillis();
             boolean hrFresh = now - lastHrAt < 8000;
-            sensorState = hrFresh ? "пульс: есть" : (gatt == null ? "пульс: ищу" : "пульс: нет сигнала");
+            sensorState = hrFresh ? L.t("пульс: есть", "HR: OK") : (gatt == null ? L.t("пульс: ищу", "HR: searching") : L.t("пульс: нет сигнала", "HR: no signal"));
             announceSensors(now, hrFresh);
 
             if (measPrep >= 0 || measOn) { measureTick(); return; }
@@ -487,7 +489,7 @@ public class CoachService extends Service {
     void checkLang() {
         boolean en = voiceEn(this);
         if (langSet && en == EN) return;
-        langSet = true; EN = en;
+        langSet = true; EN = en; L.en = en;
         PHRASES = en ? "phrases_en.tsv" : "phrases.tsv"; VOICE_DIR = en ? "voice_en/" : "voice/";
         phrases = null;
         if (tts != null && !ttsBusy) { try { tts.shutdown(); } catch (Exception ignored) {} tts = null; ttsReady = false; }
@@ -638,7 +640,7 @@ public class CoachService extends Service {
         if (gatt != null || hrScan != null) return;   // уже подключаемся или ищем
         BluetoothManager bm = (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
         BluetoothAdapter ad = bm.getAdapter();
-        if (ad == null || !ad.isEnabled()) { sensorState = "Bluetooth выключен"; h.postDelayed(this::connect, 3000); return; }
+        if (ad == null || !ad.isEnabled()) { sensorState = L.t("Bluetooth выключен", "Bluetooth is off"); h.postDelayed(this::connect, 3000); return; }
         String addr = prefs().getString(PREF_HR_ADDR, null);
         if (addr != null && connectFails >= 3) { prefs().edit().remove(PREF_HR_ADDR).apply(); addr = null; connectFails = 0; }
         try {
@@ -664,7 +666,7 @@ public class CoachService extends Service {
             // не находит Polar H7, хотя датчик в эфире. Поэтому слушаем всё и отбираем датчик сами (looksLikeHrSensor).
             hrScanner.startScan(null, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), hrScan);
         } catch (Exception e) {   // обычно нет разрешений на поиск: пробуем снова, пока их не выдадут
-            hrScan = null; sensorState = "пульс: нужны разрешения";
+            hrScan = null; sensorState = L.t("пульс: нужны разрешения", "HR: permissions needed");
             h.postDelayed(this::connect, 3000);
         }
     }
@@ -724,10 +726,10 @@ public class CoachService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel("coach", "Тренер", NotificationManager.IMPORTANCE_LOW));
+            nm.createNotificationChannel(new NotificationChannel("coach", L.t("Тренер", "PulseCoach"), NotificationManager.IMPORTANCE_LOW));
             b = new Notification.Builder(this, "coach");
         } else b = new Notification.Builder(this);
-        b.setContentTitle("Тренер").setContentText("Датчики на связи").setSmallIcon(android.R.drawable.ic_media_play).setOngoing(true);
+        b.setContentTitle(L.t("Тренер", "PulseCoach")).setContentText(L.t("Датчики на связи", "Sensors connected")).setSmallIcon(android.R.drawable.ic_media_play).setOngoing(true);
         startForeground(1, b.build());
     }
 
@@ -740,7 +742,7 @@ public class CoachService extends Service {
     void endProgram() {
         programOn = false; paused = false; prepLeft = -1; targetSpeed = 0; autoPaused = false;
         try { if (quiet != null) quiet.stop(); } catch (Exception ignored) {}   // всё как было
-        phaseName = "Тренировка окончена"; zoneText = ""; targetZone = 0; phaseLeft = 0;
+        phaseName = L.t("Тренировка окончена", "Workout finished"); zoneText = ""; targetZone = 0; phaseLeft = 0;
         try { if (log != null) { log.flush(); log.close(); } } catch (Exception ignored) {}
         log = null;
     }
@@ -759,7 +761,7 @@ public class CoachService extends Service {
         h.removeCallbacks(tick);
         stopHrScan();
         try { if (gatt != null) { gatt.disconnect(); gatt.close(); } } catch (Exception ignored) {}
-        gatt = null; sensorState = "пульс: отключён";
+        gatt = null; sensorState = L.t("пульс: отключён", "HR: disconnected");
         try { if (foot != null) foot.stop(); } catch (Exception ignored) {}
         foot = null;
         try { if (wl != null && wl.isHeld()) wl.release(); } catch (Exception ignored) {}

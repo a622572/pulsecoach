@@ -38,7 +38,7 @@ public class FootPod {
     static final String PREFS = "foot", PREF_ADDR = "addr";
     static final UUID CCCD =UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
 
-    static volatile String state = "кроссовок: не ищу";
+    static volatile String state = L.t("кроссовок: не ищу", "foot pod: off");
     static volatile float speedKmh = 0; static volatile int cadence = 0; static volatile long lastAt = 0;
     static volatile String raw = "";
     static volatile boolean live = false; // уведомления скорости включены
@@ -71,7 +71,7 @@ public class FootPod {
             try { step = 9; write(g, S_START, C_START, new byte[]{0}); } catch (Exception ignored) {}
             h.postDelayed(() -> { try { g.disconnect(); g.close(); } catch (Exception ignored) {} }, 800);
         }
-        state = "кроссовок: отключён";
+        state = L.t("кроссовок: отключён", "foot pod: disconnected");
         try { if (log != null) { log.flush(); log.close(); } } catch (Exception ignored) {}
         log = null;
     }
@@ -86,10 +86,10 @@ public class FootPod {
         try {
             BluetoothManager bm = (BluetoothManager) ctx.getSystemService(Context.BLUETOOTH_SERVICE);
             BluetoothAdapter ad = bm.getAdapter();
-            if (ad == null || !ad.isEnabled()) { state = "кроссовок: Bluetooth выключен"; h.postDelayed(this::scan, 5000); return; }
+            if (ad == null || !ad.isEnabled()) { state = L.t("кроссовок: Bluetooth выключен", "foot pod: Bluetooth is off"); h.postDelayed(this::scan, 5000); return; }
             String addr = savedAddr();
             if (addr != null && fails < 3) {   // адрес уже известен: подключаемся напрямую
-                state = "кроссовок: ищу (потопай)";
+                state = L.t("кроссовок: ищу (потопай)", "foot pod: searching (stomp)");
                 w("connect " + addr);
                 step = 0; fails++;
                 gatt = ad.getRemoteDevice(addr).connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
@@ -97,7 +97,7 @@ public class FootPod {
             }
             if (addr != null) { forgetAddr(); fails = 0; }   // не отвечает — ищем заново по имени
             scanner = ad.getBluetoothLeScanner();
-            state = "кроссовок: ищу (потопай)";
+            state = L.t("кроссовок: ищу (потопай)", "foot pod: searching (stomp)");
             w("scan start");
             scb = new ScanCallback() {
                 @Override public void onScanResult(int t, ScanResult r) {
@@ -107,7 +107,7 @@ public class FootPod {
                         try { scanner.stopScan(this); } catch (Exception ignored) {}
                         scb = null;
                         w("found " + n + " " + r.getDevice().getAddress() + " rssi=" + r.getRssi());
-                        state = "кроссовок: подключаюсь";
+                        state = L.t("кроссовок: подключаюсь", "foot pod: connecting");
                         step = 0; saveAddr(r.getDevice().getAddress()); fails = 0;
                         gatt = r.getDevice().connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
                     }
@@ -134,13 +134,13 @@ public class FootPod {
     final BluetoothGattCallback cb = new BluetoothGattCallback() {
         @Override public void onConnectionStateChange(BluetoothGatt g, int status, int st) {
             w("conn status=" + status + " state=" + st);
-            if (st == BluetoothProfile.STATE_CONNECTED) { state = "кроссовок: подключён"; g.discoverServices(); }
+            if (st == BluetoothProfile.STATE_CONNECTED) { state = L.t("кроссовок: подключён", "foot pod: connected"); g.discoverServices(); }
             else if (st == BluetoothProfile.STATE_DISCONNECTED) {
                 try { g.close(); } catch (Exception ignored) {}
                 live = false;
                 if (g == gatt) gatt = null;
                 if (!on) return;
-                state = "кроссовок: ищу (потопай)";
+                state = L.t("кроссовок: ищу (потопай)", "foot pod: searching (stomp)");
                 h.postDelayed(FootPod.this::scan, 2000);
             }
         }
@@ -160,7 +160,7 @@ public class FootPod {
                 step = 3;
                 BluetoothGattService sv = g.getService(S_ADV);
                 BluetoothGattCharacteristic ch = sv != null ? sv.getCharacteristic(C_ADV) : null;
-                if (ch == null) { w("no adv char"); state = "кроссовок: нет канала скорости"; return; }
+                if (ch == null) { w("no adv char"); state = L.t("кроссовок: нет канала скорости", "foot pod: no speed channel"); return; }
                 g.setCharacteristicNotification(ch, true);
                 BluetoothGattDescriptor d = ch.getDescriptor(CCCD);
                 d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
@@ -171,7 +171,7 @@ public class FootPod {
             w("notify on status=" + status);
             live = status == 0;
             if (live) fails = 0;
-            state = live ? "кроссовок: есть" : "кроссовок: ошибка";
+            state = live ? L.t("кроссовок: есть", "foot pod: OK") : L.t("кроссовок: ошибка", "foot pod: error");
         }
         @Override public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) {
             byte[] v = c.getValue();

@@ -35,6 +35,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        L.update(this);
         // экран не гаснет и показывается поверх блокировки, пока «Тренер» открыт
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
                 | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
@@ -59,7 +60,7 @@ public class MainActivity extends Activity {
             String s = CoachService.voiceSetting(this);
             String n = "auto".equals(s) ? "ru" : "ru".equals(s) ? "en" : "auto";
             getSharedPreferences(CoachService.VOICE_PREFS, MODE_PRIVATE).edit().putString(CoachService.VOICE_LANG, n).apply();
-            showVoice(); send("voice");
+            L.update(this); send("voice"); recreate();
         });
         showVoice();
         root.addView(voiceBtn, 0, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -68,7 +69,7 @@ public class MainActivity extends Activity {
         phaseView = text(34, Color.WHITE, true);
         zoneView = text(20, Color.WHITE, true);
         hrView = text(90, GREEN, true);
-        hrLabel = text(16, GRAY, false); hrLabel.setText("пульс");
+        hrLabel = text(16, GRAY, false); hrLabel.setText(L.t("пульс", "heart rate"));
         timeView = text(64, Color.WHITE, true);
         timeLabel = text(16, GRAY, false);
         speedView = text(22, Color.WHITE, true);
@@ -88,7 +89,7 @@ public class MainActivity extends Activity {
 
         // экран результатов после бега
         resBox = new LinearLayout(this); resBox.setOrientation(LinearLayout.VERTICAL); resBox.setGravity(Gravity.CENTER_HORIZONTAL);
-        resTitle = text(30, GREEN, true); resTitle.setText("Бег закончен");
+        resTitle = text(30, GREEN, true); resTitle.setText(L.t("Бег закончен", "Run complete"));
         resStars = text(54, GOLD, false);
         resPraise = text(22, GOLD, false);
         resBox.addView(resTitle); resBox.addView(resStars); resBox.addView(resPraise);
@@ -102,7 +103,7 @@ public class MainActivity extends Activity {
         }
         for (int z = 1; z <= 3; z++) {
             LinearLayout r = new LinearLayout(this); r.setOrientation(LinearLayout.HORIZONTAL); r.setGravity(Gravity.CENTER_VERTICAL); r.setPadding(8, 10, 8, 0);
-            TextView k = text(19, Color.WHITE, false); k.setText("Зона " + z + "  ");
+            TextView k = text(19, Color.WHITE, false); k.setText(L.t("Зона ", "Zone ") + z + "  ");
             resBar[z] = new View(this); resBar[z].setBackgroundColor(zoneColor(z));
             resZt[z] = text(19, Color.WHITE, false);
             r.addView(k); r.addView(resBar[z], new LinearLayout.LayoutParams(10, 34)); r.addView(resZt[z]);
@@ -112,8 +113,8 @@ public class MainActivity extends Activity {
         top.addView(resBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
 
-        goBtn = button("ПУСК", Color.rgb(200, 20, 20), this::goPause, 0);
-        stopBtn = button("СТОП", Color.rgb(90, 90, 90), this::stopPressed, 20);
+        goBtn = button(L.t("ПУСК", "START"), Color.rgb(200, 20, 20), this::goPause, 0);
+        stopBtn = button(L.t("СТОП", "STOP"), Color.rgb(90, 90, 90), this::stopPressed, 20);
         goBtn.setOnLongClickListener(v -> { backStep(); return true; });   // долгое нажатие на СДЕЛАНО — шаг назад
         root.addView(goBtn); root.addView(stopBtn);
         setContentView(root);
@@ -145,7 +146,7 @@ public class MainActivity extends Activity {
     TextView voiceBtn;
     void showVoice() {
         String s = CoachService.voiceSetting(this);
-        voiceBtn.setText("голос / voice: " + ("ru".equals(s) ? "русский" : "en".equals(s) ? "English"
+        voiceBtn.setText("язык / language: " + ("ru".equals(s) ? "русский" : "en".equals(s) ? "English"
                 : "авто / auto (" + (CoachService.voiceEn(this) ? "English" : "русский") + ")"));
     }
 
@@ -230,13 +231,13 @@ public class MainActivity extends Activity {
         if (s <= 1 && askShown != s) send("sensors");   // датчики заранее, пока читает вопрос
         askShown = s;
         int c = s == 0 ? BLUE : s == 1 ? RED : GREEN;
-        phaseView.setText(s == 0 ? "Замер уже сделан" : s == 1 ? "Бег уже сделан" : "Силовые уже сделаны"); phaseView.setTextColor(c);
-        zoneView.setText(s == 0 ? "Повторить?" : "Начать заново?"); zoneView.setTextColor(Color.WHITE);
-        timeView.setText(s == 2 ? "с первого упражнения" : ""); timeView.setTextColor(GRAY); timeView.setTextSize(24);
-        speedView.setText("старые записи сохранятся"); speedView.setTextColor(GRAY); speedView.setTextSize(22);
-        goBtn.setText(s == 0 ? "ЗАМЕР" : s == 1 ? "ПУСК" : "ЗАНОВО");
+        phaseView.setText(s == 0 ? L.t("Замер уже сделан", "Measurement already done") : s == 1 ? L.t("Бег уже сделан", "Run already done") : L.t("Силовые уже сделаны", "Strength already done")); phaseView.setTextColor(c);
+        zoneView.setText(s == 0 ? L.t("Повторить?", "Repeat?") : L.t("Начать заново?", "Start over?")); zoneView.setTextColor(Color.WHITE);
+        timeView.setText(s == 2 ? L.t("с первого упражнения", "from the first exercise") : ""); timeView.setTextColor(GRAY); timeView.setTextSize(24);
+        speedView.setText(L.t("старые записи сохранятся", "old records are kept")); speedView.setTextColor(GRAY); speedView.setTextSize(22);
+        goBtn.setText(s == 0 ? L.t("ЗАМЕР", "MEASURE") : s == 1 ? L.t("ПУСК", "START") : L.t("ЗАНОВО", "RESTART"));
         goBtn.setBackgroundColor(s == 0 ? Color.rgb(30, 110, 220) : s == 1 ? Color.rgb(200, 20, 20) : Color.rgb(0, 150, 60));
-        stopBtn.setText("ДАЛЬШЕ");
+        stopBtn.setText(L.t("ДАЛЬШЕ", "NEXT"));
     }
 
     static int zoneColor(int z) { return z == 3 ? RED : z == 2 ? ORANGE : z == 1 ? GREEN : Color.WHITE; }
@@ -254,22 +255,22 @@ public class MainActivity extends Activity {
             if (si >= 0) { strengthUi(si); h.postDelayed(this, 300); return; }
             if (st == 3) { strengthUi(Strength.list(MainActivity.this).length); h.postDelayed(this, 300); return; }
             showRunViews(true); stopBtn.setVisibility(View.VISIBLE);
-            stopBtn.setText(CoachService.programOn || CoachService.prepLeft >= 0 ? "СТОП" : "ВЫЙТИ");
+            stopBtn.setText(CoachService.programOn || CoachService.prepLeft >= 0 ? L.t("СТОП", "STOP") : L.t("ВЫЙТИ", "EXIT"));
             long now = System.currentTimeMillis();
             boolean hrFresh = now - CoachService.lastHrAt < 8000;
             int hr = CoachService.hr;
-            String foot = FootPod.live ? "кроссовок: есть" : FootPod.state.startsWith("кроссовок: ищу") ? "кроссовок: ищу (потопай)" : FootPod.state;
+            String foot = FootPod.live ? L.t("кроссовок: есть", "foot pod: OK") : FootPod.state.startsWith(L.t("кроссовок: ищу", "foot pod: searching")) ? L.t("кроссовок: ищу (потопай)", "foot pod: searching (stomp)") : FootPod.state;
             stateView.setText(CoachService.sensorState + "  ·  " + foot);
 
             int tz = CoachService.targetZone;
             phaseView.setText(CoachService.phaseName); phaseView.setTextColor(zoneColor(tz));
             boolean idle = !CoachService.programOn && CoachService.prepLeft < 0;
             if (idle && CoachService.alive) phaseView.setText(CoachService.programName());
-            zoneView.setText(CoachService.paused ? "на паузе" : idle ? "сегодня · нажми ПУСК" : CoachService.zoneText);
+            zoneView.setText(CoachService.paused ? L.t("на паузе", "paused") : idle ? L.t("сегодня · нажми ПУСК", "today · press START") : CoachService.zoneText);
             zoneView.setTextColor(CoachService.paused ? Color.rgb(120, 190, 255) : zoneColor(tz));
             boolean showMeas = idle && !CoachService.measResult.isEmpty();   // сразу после замера: итог, дальше ПУСК или ВЫЙТИ
             if (showMeas) {
-                phaseView.setText("Замер готов"); phaseView.setTextColor(BLUE);
+                phaseView.setText(L.t("Замер готов", "Measurement done")); phaseView.setTextColor(BLUE);
                 zoneView.setText(CoachService.measResult); zoneView.setTextColor(BLUE);
             }
 
@@ -278,18 +279,18 @@ public class MainActivity extends Activity {
 
             boolean test = CoachService.programIdx == 0 || CoachService.programIdx == 3;
             if (CoachService.prepLeft >= 0) {
-                timeView.setText(String.valueOf(Math.max(CoachService.prepLeft, 0))); timeView.setTextColor(Color.WHITE); timeLabel.setText("подготовка");
+                timeView.setText(String.valueOf(Math.max(CoachService.prepLeft, 0))); timeView.setTextColor(Color.WHITE); timeLabel.setText(L.t("подготовка", "get ready"));
             } else if (CoachService.programOn) {
                 int l = CoachService.phaseLeft;
                 timeView.setText(String.format(Locale.US, "%d:%02d", l / 60, l % 60)); timeView.setTextColor(tz > 0 ? zoneColor(tz) : Color.WHITE);
-                timeLabel.setText(test ? "до конца ступени" : "до конца этапа");
-            } else { timeView.setText(""); timeLabel.setText(showMeas ? "дальше: " + CoachService.programName() + " — ПУСК" : ""); }
+                timeLabel.setText(test ? L.t("до конца ступени", "step time left") : L.t("до конца этапа", "segment time left"));
+            } else { timeView.setText(""); timeLabel.setText(showMeas ? L.t("дальше: ", "next: ") + CoachService.programName() + L.t(" — ПУСК", " — START") : ""); }
 
             // скорость, которую ставить на дорожке (на тесте она уже в строке зоны)
             boolean going = CoachService.programOn || CoachService.prepLeft >= 0;
             float ts = CoachService.targetSpeed;
             if (CoachService.programOn && ts > 0 && !test) {
-                speedView.setText(String.format(new Locale("ru"), "скорость %.1f км/ч", ts));
+                speedView.setText(String.format(new Locale("ru"), L.t("скорость %.1f км/ч", "speed %.1f km/h"), ts));
                 speedView.setTextColor(Color.WHITE); speedView.setTextSize(34);
             } else { speedView.setText(""); speedView.setTextSize(22); }
             nextView.setVisibility(going ? View.VISIBLE : View.GONE); totalView.setVisibility(going ? View.VISIBLE : View.GONE);
@@ -297,11 +298,11 @@ public class MainActivity extends Activity {
                 String n2 = CoachService.next2;
                 String col = CoachService.nextZone > 0 ? String.format("#%06X", zoneColor(CoachService.nextZone) & 0xFFFFFF) : "#CCCCCC";
                 nextView.setText(android.text.Html.fromHtml(CoachService.next1 + (n2.isEmpty() ? "" : "<br><font color='" + col + "'>" + n2 + "</font>")));
-                totalView.setText(android.text.Html.fromHtml("до конца тренировки <b>" + CoachService.mmss(CoachService.totalLeft) + "</b>"));
+                totalView.setText(android.text.Html.fromHtml(L.t("до конца тренировки <b>", "workout time left <b>") + CoachService.mmss(CoachService.totalLeft) + "</b>"));
             }
 
             boolean running = CoachService.programOn && !CoachService.paused;
-            goBtn.setText(running ? "ПАУЗА" : "ПУСК");
+            goBtn.setText(running ? L.t("ПАУЗА", "PAUSE") : L.t("ПУСК", "START"));
             goBtn.setBackgroundColor(running ? Color.rgb(30, 150, 230) : Color.rgb(200, 20, 20));
             h.postDelayed(this, 300);
         }
@@ -313,17 +314,17 @@ public class MainActivity extends Activity {
         long now = System.currentTimeMillis();
         boolean hrFresh = now - CoachService.lastHrAt < 8000; int hr = CoachService.hr;
         stateView.setText(CoachService.sensorState);
-        phaseView.setText("Утренний замер"); phaseView.setTextColor(BLUE);
+        phaseView.setText(L.t("Утренний замер", "Morning check")); phaseView.setTextColor(BLUE);
         int n = Plan.morningCount(this) + 1;
-        zoneView.setText(n <= 7 ? "Калибровка " + n + "/7" : "сравню с нормой"); zoneView.setTextColor(BLUE);
+        zoneView.setText(n <= 7 ? L.t("Калибровка ", "Calibration ") + n + "/7" : L.t("сравню с нормой", "comparing with your norm")); zoneView.setTextColor(BLUE);
         hrView.setText(hrFresh && hr > 0 ? String.valueOf(hr) : "--"); hrView.setTextColor(BLUE);
-        if (CoachService.measPrep >= 0) { timeView.setText(String.valueOf(Math.max(CoachService.measPrep, 0))); timeLabel.setText("ложись"); }
-        else if (CoachService.measOn) { int l = CoachService.measLeft; timeView.setText(String.format(Locale.US, "%d:%02d", l / 60, l % 60)); timeLabel.setText("лежи спокойно"); }
-        else { timeView.setText(""); timeLabel.setText(hrFresh ? "датчик на месте — жми ЗАМЕР" : "надень датчик"); }
+        if (CoachService.measPrep >= 0) { timeView.setText(String.valueOf(Math.max(CoachService.measPrep, 0))); timeLabel.setText(L.t("ложись", "lie down")); }
+        else if (CoachService.measOn) { int l = CoachService.measLeft; timeView.setText(String.format(Locale.US, "%d:%02d", l / 60, l % 60)); timeLabel.setText(L.t("лежи спокойно", "lie still")); }
+        else { timeView.setText(""); timeLabel.setText(hrFresh ? L.t("датчик на месте — жми ЗАМЕР", "sensor is on — press MEASURE") : L.t("надень датчик", "put on the sensor")); }
         timeView.setTextColor(BLUE);
         speedView.setText("");
-        goBtn.setText("ЗАМЕР"); goBtn.setBackgroundColor(Color.rgb(30, 110, 220));
-        stopBtn.setText(measuring() ? "СТОП" : "ВЫЙТИ");
+        goBtn.setText(L.t("ЗАМЕР", "MEASURE")); goBtn.setBackgroundColor(Color.rgb(30, 110, 220));
+        stopBtn.setText(measuring() ? L.t("СТОП", "STOP") : L.t("ВЫЙТИ", "EXIT"));
     }
 
     /** Переключение на экран результатов и обратно. */
@@ -338,27 +339,28 @@ public class MainActivity extends Activity {
         resBox.setVisibility(on ? View.VISIBLE : View.GONE);
     }
 
-    static final String[] PRAISE = {"", "За участие", "Нормально", "Красава, выдержал!"};
+    final String[] PRAISE =   // не static: пересоздаётся при смене языка
+        {"", L.t("За участие", "For showing up"), L.t("Нормально", "Not bad"), L.t("Красава, выдержал!", "Awesome, you made it!")};
     void resultsUi() {
         resMode(true);
         int s = Math.max(1, Math.min(3, CoachService.resStars));
         resStars.setText("★★★".substring(0, s)); resPraise.setText(PRAISE[s]);
-        resKey[0].setText("Время"); resVal[0].setText(CoachService.mmss(CoachService.resSec));
-        resKey[1].setText("Дистанция");
-        resVal[1].setText(CoachService.resKm >= 0 ? String.format(new Locale("ru"), "≈ %.1f км", CoachService.resKm) : "—");
-        resKey[2].setText("Пульс ср. / макс");
+        resKey[0].setText(L.t("Время", "Time")); resVal[0].setText(CoachService.mmss(CoachService.resSec));
+        resKey[1].setText(L.t("Дистанция", "Distance"));
+        resVal[1].setText(CoachService.resKm >= 0 ? String.format(new Locale("ru"), L.t("≈ %.1f км", "≈ %.1f km"), CoachService.resKm) : "—");
+        resKey[2].setText(L.t("Пульс ср. / макс", "HR avg / max"));
         resVal[2].setText(CoachService.resAvg > 0 ? CoachService.resAvg + " / " + CoachService.resMax : "—");
         boolean lab = !CoachService.resLabel.isEmpty();
         resRow[3].setVisibility(lab ? View.VISIBLE : View.GONE);
-        if (lab) { resKey[3].setText(CoachService.resLabel); resVal[3].setText(CoachService.resDone + " из " + CoachService.resOf); }
+        if (lab) { resKey[3].setText(CoachService.resLabel); resVal[3].setText(CoachService.resDone + L.t(" из ", " of ") + CoachService.resOf); }
         int[] zs = CoachService.resZone; int mx = Math.max(1, Math.max(zs[1], Math.max(zs[2], zs[3])));
         for (int z = 1; z <= 3; z++) {
             ViewGroup.LayoutParams lp = resBar[z].getLayoutParams(); lp.width = Math.max(6, 380 * zs[z] / mx); resBar[z].setLayoutParams(lp);
             resZt[z].setText("  " + CoachService.mmss(zs[z]));
         }
-        goBtn.setText("ПАУЗА"); goBtn.setBackgroundColor(Color.rgb(90, 90, 90)); goBtn.setTextColor(Color.rgb(187, 187, 187));
+        goBtn.setText(L.t("ПАУЗА", "PAUSE")); goBtn.setBackgroundColor(Color.rgb(90, 90, 90)); goBtn.setTextColor(Color.rgb(187, 187, 187));
         stopBtn.setVisibility(View.VISIBLE);
-        stopBtn.setText(Strength.list(this).length > 0 ? "ДАЛЬШЕ → СИЛОВЫЕ" : "ДАЛЬШЕ");
+        stopBtn.setText(Strength.list(this).length > 0 ? L.t("ДАЛЬШЕ → СИЛОВЫЕ", "NEXT → STRENGTH") : L.t("ДАЛЬШЕ", "NEXT"));
         stopBtn.setBackgroundColor(Color.rgb(30, 150, 230));
     }
 
@@ -373,20 +375,20 @@ public class MainActivity extends Activity {
         showRunViews(false); speedView.setTextSize(22);
         int n = Strength.list(this).length;
         if (si >= n) {
-            phaseView.setText("День закончен"); phaseView.setTextColor(GREEN);
-            zoneView.setText("молодец!"); zoneView.setTextColor(GREEN);
+            phaseView.setText(L.t("День закончен", "Day complete")); phaseView.setTextColor(GREEN);
+            zoneView.setText(L.t("молодец!", "well done!")); zoneView.setTextColor(GREEN);
             timeView.setText(""); speedView.setText("");
-            goBtn.setText("ПОВТОРИТЬ"); goBtn.setBackgroundColor(Color.rgb(200, 120, 0));
-            stopBtn.setVisibility(View.VISIBLE); stopBtn.setText("ВЫЙТИ");
+            goBtn.setText(L.t("ПОВТОРИТЬ", "REPEAT")); goBtn.setBackgroundColor(Color.rgb(200, 120, 0));
+            stopBtn.setVisibility(View.VISIBLE); stopBtn.setText(L.t("ВЫЙТИ", "EXIT"));
         } else {
             phaseView.setText(Strength.list(this)[si][0]); phaseView.setTextColor(GREEN);
-            zoneView.setText("упражнение " + (si + 1) + " из " + n); zoneView.setTextColor(GRAY);
+            zoneView.setText(L.t("упражнение ", "exercise ") + (si + 1) + L.t(" из ", " of ") + n); zoneView.setTextColor(GRAY);
             String scheme = Strength.list(this)[si][1];
             int lines = scheme.split("\n").length;   // круг — много строк, шрифт меньше, чтобы влезло
             timeView.setText(scheme); timeView.setTextColor(Color.WHITE); timeView.setTextSize(lines > 2 ? 24 : 30);
-            speedView.setText(si + 1 < n ? "дальше: " + Strength.list(this)[si + 1][0] : "это последнее"); speedView.setTextColor(GRAY);
-            goBtn.setText("СДЕЛАНО"); goBtn.setBackgroundColor(Color.rgb(0, 150, 60));
-            stopBtn.setVisibility(View.VISIBLE); stopBtn.setText("СТОП");
+            speedView.setText(si + 1 < n ? L.t("дальше: ", "next: ") + Strength.list(this)[si + 1][0] : L.t("это последнее", "this is the last one")); speedView.setTextColor(GRAY);
+            goBtn.setText(L.t("СДЕЛАНО", "DONE")); goBtn.setBackgroundColor(Color.rgb(0, 150, 60));
+            stopBtn.setVisibility(View.VISIBLE); stopBtn.setText(L.t("СТОП", "STOP"));
         }
     }
 

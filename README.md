@@ -22,7 +22,7 @@ The plan comes from a simple `plan.json` that you, your coach or your AI partner
 - **Optional foot pod:** Under Armour HOVR shoes ("UA FP…" sensor). The protocol is unofficial and works on my shoes; yours may differ.
 - **Logs:** every workout is saved as CSV (time, heart rate, segment) in the app folder.
 
-The voice speaks **English or Russian**; the interface is in Russian for now.
+The app speaks and shows everything in **English or Russian**.
 
 ## The day plan: `plan.json`
 
@@ -44,7 +44,7 @@ Put `plan.json` into the app folder (`Android/data/io.github.a622572.trener/file
 
 ## Voice
 
-**Language.** If your phone is in Russian, the coach speaks Russian; any other phone language gets English. You can also switch it by hand: tap the small gray line "голос / voice" at the top of the screen (auto → Russian → English); a test phrase plays right away. For now this is a technical setting and it's easy to miss. If someone builds a proper settings screen or an engineering menu for it, that would be great.
+**Language.** If your phone is in Russian, the coach speaks and shows Russian; any other phone language gets English. You can also switch it by hand: tap the small gray line "язык / language" at the top of the screen (auto → Russian → English); the screen switches and a test phrase plays right away. Workout and exercise names from your `plan.json` stay as you wrote them. For now this is a technical setting and it's easy to miss. If someone builds a proper settings screen or an engineering menu for it, that would be great.
 
 **English** comes with recorded phrases out of the box: the [Piper](https://github.com/rhasspy/piper) voice `en_GB-cori-high`, sped up by 10%, in `app/src/main/assets/voice_en/`.
 
@@ -82,7 +82,7 @@ Every morning the app records a short measurement. I go through these numbers to
 
 - **Music cut to the intervals:** the track changes its tempo exactly when a work or rest segment starts.
 - **Workout chosen by recovery:** the morning measurement decides automatically whether today is a hard or an easy day, and the plan adjusts.
-- **A settings screen** (voice language and more) instead of the small technical line at the top; an English interface; other languages.
+- **A settings screen** (language and more) instead of the small technical line at the top; other languages.
 - **More foot pods and sensors.**
 - **An app for my coach.** Together with my coach I'd like to build an app for him: to see my workouts, plan my load, check it and watch how I progress, maybe even online.
 - **Technique check in strength training.** Film a set from the side and go through it: is the technique right.
@@ -124,7 +124,7 @@ MIT, see [LICENSE](LICENSE).
 - **Звонки не сбивают пробежку.** По-моему, это очень важно. По ПУСКУ телефон уходит в «Не беспокоить»: мессенджеры не звенят. Звонок от человека из телефонной книги принимается сам, сразу в наушник: говоришь и бежишь дальше, тренер молчит, пока не положишь трубку. Незнакомые номера не звонят вовсе.
 - **Необязательный датчик в кроссовке:** Under Armour HOVR (датчик «UA FP…»). Протокол неофициальный, на моих кроссовках работает, на ваших может отличаться.
 - **Журналы:** каждая тренировка сохраняется в CSV (время, пульс, отрезок) в папке приложения.
-- **Голос по-русски или по-английски.** Язык выбирается по языку телефона (русский телефон — русский голос, любой другой — английский) или вручную: нажать серую строку «голос / voice» вверху экрана (авто → русский → English), сразу прозвучит пробная фраза. Пока это техническая настройка, её легко не заметить; если кто-то сделает нормальный экран настроек или инженерное меню, будет здорово. Английские фразы уже записаны (голос Piper `en_GB-cori-high`, ускорен на 10 %), русские по умолчанию говорит встроенный синтезатор.
+- **Русский или английский** — и голос, и экран. Язык выбирается по языку телефона (русский телефон — русский, любой другой — английский) или вручную: нажать серую строку «язык / language» вверху экрана (авто → русский → English), экран переключится и сразу прозвучит пробная фраза. Названия упражнений из `plan.json` остаются как написаны. Пока это техническая настройка, её легко не заметить; если кто-то сделает нормальный экран настроек или инженерное меню, будет здорово. Английские фразы уже записаны (голос Piper `en_GB-cori-high`, ускорен на 10 %), русские по умолчанию говорит встроенный синтезатор.
 
 ## План дня `plan.json`, голос, сборка
 
@@ -144,7 +144,7 @@ MIT, see [LICENSE](LICENSE).
 
 - **Музыка под интервалы:** трек меняет темп ровно тогда, когда начинается отрезок работы или отдыха.
 - **Тренировка по восстановлению:** утренний замер сам решает, тяжёлый сегодня день или лёгкий, и план подстраивается.
-- **Экран настроек** (язык голоса и другое) вместо маленькой технической строки вверху; английский интерфейс; другие языки.
+- **Экран настроек** (язык и другое) вместо маленькой технической строки вверху; другие языки.
 - **Другие датчики в кроссовках.**
 - **Приложение для моего тренера.** Вместе с тренером хочу сделать приложение для него: чтобы он видел мои тренировки, планировал и проверял нагрузку, смотрел, как я расту, может быть, даже онлайн.
 - **Разбор техники в силовых.** Снимать подход сбоку и разбирать, правильно ли я делаю.
