@@ -54,10 +54,10 @@ This uses [Piper](https://github.com/rhasspy/piper) and ffmpeg (install them you
 
 ## Build and install
 
-Android Studio or Gradle, `minSdk 24` (Android 7.0).
+Open the project in Android Studio, or build from the command line with the included Gradle wrapper (JDK 17 and the Android SDK are needed; the wrapper downloads Gradle itself). `minSdk 24` (Android 7.0).
 
 ```
-gradle assembleDebug
+./gradlew assembleDebug        # on Windows: gradlew.bat assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -122,7 +122,7 @@ MIT, see [LICENSE](LICENSE).
 
 ## План дня `plan.json`, голос, сборка
 
-Всё как в английской части выше: `plan.json` кладётся в `Android/data/io.github.a622572.trener/files/` без пересборки; по умолчанию голос — встроенный синтезатор Android, живее — один раз записать фразы через `tools/make_voice.py` (Piper + ffmpeg); сборка — Gradle, Android 7.0 и выше. На Android 6–11 для поиска датчика должна быть **включена** геолокация; доступ к «Не беспокоить» выдаётся вручную в настройках.
+Всё как в английской части выше: `plan.json` кладётся в `Android/data/io.github.a622572.trener/files/` без пересборки; по умолчанию голос — встроенный синтезатор Android, живее — один раз записать фразы через `tools/make_voice.py` (Piper + ffmpeg); сборка — `./gradlew assembleDebug` (нужны JDK 17 и Android SDK, Gradle скачается сам), Android 7.0 и выше. На Android 6–11 для поиска датчика должна быть **включена** геолокация; доступ к «Не беспокоить» выдаётся вручную в настройках.
 
 **Про поиск датчика.** На части телефонов (я видел это на Redmi Note 8 Pro) поиск Bluetooth с фильтром по службе пульса не находит ничего, хотя датчик надет и работает. Поэтому PulseCoach ищет без фильтра и сам отбирает датчик: по службе 0x180D в рекламе или по имени «Polar H…», «HRM».
 
