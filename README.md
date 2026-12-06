@@ -1,10 +1,12 @@
-# PulseCoach (Тренер) — a voice running coach for Android
+# PulseCoach (Тренер) — a personal training system for Android
 
 *[Русский — ниже](#русский)*
 
 ![PulseCoach screens](media/trener_screens_en.png)
 
-PulseCoach is a small Android app that coaches you by voice during a run, mostly on a treadmill. It reads your heart rate from a chest strap and tells you what to do: speed up, slow down, how much is left. You don't have to look at the screen.
+**PulseCoach is a personal training system on your phone.** It keeps your training plan, follows it day by day and adapts it to you: your max heart rate, your zones, your morning recovery measurement. During the workout it coaches you by voice — speed, zones, intervals, how much is left — so you can train without looking at the screen. After the run it walks you through the strength part of the day.
+
+The plan comes from a simple `plan.json` that you, your coach or your AI partner can prepare for each day.
 
 **Why I made it.** My watch screen is small and I don't see well. On a treadmill I couldn't read my heart rate or remember where I was in the intervals. So the phone now says everything out loud, and the numbers on the screen are big and colored by zone.
 
@@ -100,7 +102,9 @@ MIT, see [LICENSE](LICENSE).
 
 # Русский
 
-**PulseCoach (Тренер)** — небольшое приложение для Android, которое ведёт пробежку голосом, в основном на беговой дорожке. Оно берёт пульс с нагрудного датчика и говорит, что делать: прибавить, сбавить, сколько осталось. На экран смотреть не нужно.
+**PulseCoach (Тренер) — персональная система тренировок в телефоне.** Она держит твой план, ведёт по нему день за днём и подстраивает его под тебя: под максимальный пульс, зоны, утренний замер восстановления. На тренировке ведёт голосом — скорость, зоны, интервалы, сколько осталось, — и на экран смотреть не нужно. После бега проводит по силовой части дня.
+
+План лежит в простом файле `plan.json`, его на каждый день может подготовить ты сам, твой тренер или ИИ-партнёр.
 
 **Зачем я его сделал.** Экран часов маленький, а вижу я плохо. На дорожке я не мог разглядеть пульс и сбивался в интервалах. Теперь телефон всё говорит вслух, а цифры на экране крупные и меняют цвет по зоне.
 
