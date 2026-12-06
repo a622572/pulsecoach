@@ -1,0 +1,649 @@
+hr_ok	Heart rate sensor connected.
+hr_none	No heart rate sensor.
+foot_ok	Foot pod connected.
+foot_none	Foot pod not found. Stomp a little.
+foot_lost	Foot pod lost.
+no_hr	No heart rate. Check the sensor.
+prep	Let's begin. Get ready.
+go	Go!
+pause	Paused.
+resume	Let's continue.
+c3	Three,
+c2	two,
+c1	one,
+work_go	Work!
+rest_go	Rest!
+cool_go	Cool-down. Well done!
+steady_go	Main set. Zone two.
+test_go	Speed test. I call the speed, you set it.
+calib_go	Calibration. I call the speed, you set it.
+set	Set
+ease1	Ease off, above zone one.
+push	Push! You're below zone three.
+ease	Ease off a little, above zone three.
+push2	Push a bit, below zone two.
+ease2	Ease off, above zone two.
+inzone	Great, you're in the zone. Hold it.
+m_lie	Morning check. Lie down.
+m_go	Measuring. Lie still and breathe normally.
+m2	Two minutes.
+m1	One minute.
+m_done	Measurement done.
+m_skip	Skipping the measurement.
+end	Workout complete. Great job!
+stop	Stop.
+sum	Time in zones.
+sz3	Zone three,
+sz2	zone two,
+sz1	zone one,
+min	minutes.
+rem_60	One minute left.
+rem_30	Thirty seconds left.
+rem_20	Twenty seconds left.
+next_end	Next, end of workout.
+spd	speed
+half	Halfway.
+nx_warm	Next, warm-up, zone one,
+nx_warm0	Next, warm-up,
+nx_steady	Next, main set, zone two,
+nx_work	Next, work, zone three,
+nx_rest	Next, rest, zone one,
+nx_rest0	Next, rest,
+nx_cool	Next, cool-down, zone one,
+nx_cool0	Next, cool-down,
+nx_control	Next, control step,
+nx_last	Next, final step,
+t30	Thirty seconds.
+t60	One minute.
+t90	One thirty.
+t120	Two minutes.
+t150	Two thirty.
+n_0	zero
+n_1	one
+n_2	two
+n_3	three
+n_4	four
+n_5	five
+n_6	six
+n_7	seven
+n_8	eight
+n_9	nine
+n_10	ten
+n_11	eleven
+n_12	twelve
+n_13	thirteen
+n_14	fourteen
+n_15	fifteen
+n_16	sixteen
+n_17	seventeen
+n_18	eighteen
+n_19	nineteen
+n_20	twenty
+n_21	twenty-one
+n_22	twenty-two
+n_23	twenty-three
+n_24	twenty-four
+n_25	twenty-five
+n_26	twenty-six
+n_27	twenty-seven
+n_28	twenty-eight
+n_29	twenty-nine
+n_30	thirty
+n_31	thirty-one
+n_32	thirty-two
+n_33	thirty-three
+n_34	thirty-four
+n_35	thirty-five
+n_36	thirty-six
+n_37	thirty-seven
+n_38	thirty-eight
+n_39	thirty-nine
+n_40	forty
+n_41	forty-one
+n_42	forty-two
+n_43	forty-three
+n_44	forty-four
+n_45	forty-five
+n_46	forty-six
+n_47	forty-seven
+n_48	forty-eight
+n_49	forty-nine
+n_50	fifty
+n_51	fifty-one
+n_52	fifty-two
+n_53	fifty-three
+n_54	fifty-four
+n_55	fifty-five
+n_56	fifty-six
+n_57	fifty-seven
+n_58	fifty-eight
+n_59	fifty-nine
+n_60	sixty
+n_61	sixty-one
+n_62	sixty-two
+n_63	sixty-three
+n_64	sixty-four
+n_65	sixty-five
+n_66	sixty-six
+n_67	sixty-seven
+n_68	sixty-eight
+n_69	sixty-nine
+n_70	seventy
+n_71	seventy-one
+n_72	seventy-two
+n_73	seventy-three
+n_74	seventy-four
+n_75	seventy-five
+n_76	seventy-six
+n_77	seventy-seven
+n_78	seventy-eight
+n_79	seventy-nine
+n_80	eighty
+n_81	eighty-one
+n_82	eighty-two
+n_83	eighty-three
+n_84	eighty-four
+n_85	eighty-five
+n_86	eighty-six
+n_87	eighty-seven
+n_88	eighty-eight
+n_89	eighty-nine
+n_90	ninety
+n_91	ninety-one
+n_92	ninety-two
+n_93	ninety-three
+n_94	ninety-four
+n_95	ninety-five
+n_96	ninety-six
+n_97	ninety-seven
+n_98	ninety-eight
+n_99	ninety-nine
+n_100	one hundred
+n_101	one hundred one
+n_102	one hundred two
+n_103	one hundred three
+n_104	one hundred four
+n_105	one hundred five
+n_106	one hundred six
+n_107	one hundred seven
+n_108	one hundred eight
+n_109	one hundred nine
+n_110	one hundred ten
+n_111	one hundred eleven
+n_112	one hundred twelve
+n_113	one hundred thirteen
+n_114	one hundred fourteen
+n_115	one hundred fifteen
+n_116	one hundred sixteen
+n_117	one hundred seventeen
+n_118	one hundred eighteen
+n_119	one hundred nineteen
+n_120	one hundred twenty
+n_121	one hundred twenty-one
+n_122	one hundred twenty-two
+n_123	one hundred twenty-three
+n_124	one hundred twenty-four
+n_125	one hundred twenty-five
+n_126	one hundred twenty-six
+n_127	one hundred twenty-seven
+n_128	one hundred twenty-eight
+n_129	one hundred twenty-nine
+n_130	one hundred thirty
+n_131	one hundred thirty-one
+n_132	one hundred thirty-two
+n_133	one hundred thirty-three
+n_134	one hundred thirty-four
+n_135	one hundred thirty-five
+n_136	one hundred thirty-six
+n_137	one hundred thirty-seven
+n_138	one hundred thirty-eight
+n_139	one hundred thirty-nine
+n_140	one hundred forty
+n_141	one hundred forty-one
+n_142	one hundred forty-two
+n_143	one hundred forty-three
+n_144	one hundred forty-four
+n_145	one hundred forty-five
+n_146	one hundred forty-six
+n_147	one hundred forty-seven
+n_148	one hundred forty-eight
+n_149	one hundred forty-nine
+n_150	one hundred fifty
+n_151	one hundred fifty-one
+n_152	one hundred fifty-two
+n_153	one hundred fifty-three
+n_154	one hundred fifty-four
+n_155	one hundred fifty-five
+n_156	one hundred fifty-six
+n_157	one hundred fifty-seven
+n_158	one hundred fifty-eight
+n_159	one hundred fifty-nine
+n_160	one hundred sixty
+n_161	one hundred sixty-one
+n_162	one hundred sixty-two
+n_163	one hundred sixty-three
+n_164	one hundred sixty-four
+n_165	one hundred sixty-five
+n_166	one hundred sixty-six
+n_167	one hundred sixty-seven
+n_168	one hundred sixty-eight
+n_169	one hundred sixty-nine
+n_170	one hundred seventy
+n_171	one hundred seventy-one
+n_172	one hundred seventy-two
+n_173	one hundred seventy-three
+n_174	one hundred seventy-four
+n_175	one hundred seventy-five
+n_176	one hundred seventy-six
+n_177	one hundred seventy-seven
+n_178	one hundred seventy-eight
+n_179	one hundred seventy-nine
+n_180	one hundred eighty
+n_181	one hundred eighty-one
+n_182	one hundred eighty-two
+n_183	one hundred eighty-three
+n_184	one hundred eighty-four
+n_185	one hundred eighty-five
+n_186	one hundred eighty-six
+n_187	one hundred eighty-seven
+n_188	one hundred eighty-eight
+n_189	one hundred eighty-nine
+n_190	one hundred ninety
+n_191	one hundred ninety-one
+n_192	one hundred ninety-two
+n_193	one hundred ninety-three
+n_194	one hundred ninety-four
+n_195	one hundred ninety-five
+n_196	one hundred ninety-six
+n_197	one hundred ninety-seven
+n_198	one hundred ninety-eight
+n_199	one hundred ninety-nine
+n_200	two hundred
+n_201	two hundred one
+n_202	two hundred two
+n_203	two hundred three
+n_204	two hundred four
+n_205	two hundred five
+n_206	two hundred six
+n_207	two hundred seven
+n_208	two hundred eight
+n_209	two hundred nine
+n_210	two hundred ten
+n_211	two hundred eleven
+n_212	two hundred twelve
+n_213	two hundred thirteen
+n_214	two hundred fourteen
+n_215	two hundred fifteen
+n_216	two hundred sixteen
+n_217	two hundred seventeen
+n_218	two hundred eighteen
+n_219	two hundred nineteen
+n_220	two hundred twenty
+nx_step_1	Next, step one,
+nx_step_2	Next, step two,
+nx_step_3	Next, step three,
+nx_step_4	Next, step four,
+nx_step_5	Next, step five,
+nx_step_6	Next, step six,
+nx_step_7	Next, step seven,
+nx_step_8	Next, step eight,
+nx_step_9	Next, step nine,
+nx_step_10	Next, step ten,
+nx_step_11	Next, step eleven,
+nx_step_12	Next, step twelve,
+dur_1	one minute,
+cnt_1	One minute.
+left_1	One minute left.
+dur_2	two minutes,
+cnt_2	Two minutes.
+left_2	Two minutes left.
+dur_3	three minutes,
+cnt_3	Three minutes.
+left_3	Three minutes left.
+dur_4	four minutes,
+cnt_4	Four minutes.
+left_4	Four minutes left.
+dur_5	five minutes,
+cnt_5	Five minutes.
+left_5	Five minutes left.
+dur_6	six minutes,
+cnt_6	Six minutes.
+left_6	Six minutes left.
+dur_7	seven minutes,
+cnt_7	Seven minutes.
+left_7	Seven minutes left.
+dur_8	eight minutes,
+cnt_8	Eight minutes.
+left_8	Eight minutes left.
+dur_9	nine minutes,
+cnt_9	Nine minutes.
+left_9	Nine minutes left.
+dur_10	ten minutes,
+cnt_10	Ten minutes.
+left_10	Ten minutes left.
+dur_11	eleven minutes,
+cnt_11	Eleven minutes.
+left_11	Eleven minutes left.
+dur_12	twelve minutes,
+cnt_12	Twelve minutes.
+left_12	Twelve minutes left.
+dur_13	thirteen minutes,
+cnt_13	Thirteen minutes.
+left_13	Thirteen minutes left.
+dur_14	fourteen minutes,
+cnt_14	Fourteen minutes.
+left_14	Fourteen minutes left.
+dur_15	fifteen minutes,
+cnt_15	Fifteen minutes.
+left_15	Fifteen minutes left.
+dur_16	sixteen minutes,
+cnt_16	Sixteen minutes.
+left_16	Sixteen minutes left.
+dur_17	seventeen minutes,
+cnt_17	Seventeen minutes.
+left_17	Seventeen minutes left.
+dur_18	eighteen minutes,
+cnt_18	Eighteen minutes.
+left_18	Eighteen minutes left.
+dur_19	nineteen minutes,
+cnt_19	Nineteen minutes.
+left_19	Nineteen minutes left.
+dur_20	twenty minutes,
+cnt_20	Twenty minutes.
+left_20	Twenty minutes left.
+dur_21	twenty-one minutes,
+cnt_21	Twenty-one minutes.
+left_21	Twenty-one minutes left.
+dur_22	twenty-two minutes,
+cnt_22	Twenty-two minutes.
+left_22	Twenty-two minutes left.
+dur_23	twenty-three minutes,
+cnt_23	Twenty-three minutes.
+left_23	Twenty-three minutes left.
+dur_24	twenty-four minutes,
+cnt_24	Twenty-four minutes.
+left_24	Twenty-four minutes left.
+dur_25	twenty-five minutes,
+cnt_25	Twenty-five minutes.
+left_25	Twenty-five minutes left.
+dur_26	twenty-six minutes,
+cnt_26	Twenty-six minutes.
+left_26	Twenty-six minutes left.
+dur_27	twenty-seven minutes,
+cnt_27	Twenty-seven minutes.
+left_27	Twenty-seven minutes left.
+dur_28	twenty-eight minutes,
+cnt_28	Twenty-eight minutes.
+left_28	Twenty-eight minutes left.
+dur_29	twenty-nine minutes,
+cnt_29	Twenty-nine minutes.
+left_29	Twenty-nine minutes left.
+dur_30	thirty minutes,
+cnt_30	Thirty minutes.
+left_30	Thirty minutes left.
+dur_31	thirty-one minutes,
+cnt_31	Thirty-one minutes.
+left_31	Thirty-one minutes left.
+dur_32	thirty-two minutes,
+cnt_32	Thirty-two minutes.
+left_32	Thirty-two minutes left.
+dur_33	thirty-three minutes,
+cnt_33	Thirty-three minutes.
+left_33	Thirty-three minutes left.
+dur_34	thirty-four minutes,
+cnt_34	Thirty-four minutes.
+left_34	Thirty-four minutes left.
+dur_35	thirty-five minutes,
+cnt_35	Thirty-five minutes.
+left_35	Thirty-five minutes left.
+dur_36	thirty-six minutes,
+cnt_36	Thirty-six minutes.
+left_36	Thirty-six minutes left.
+dur_37	thirty-seven minutes,
+cnt_37	Thirty-seven minutes.
+left_37	Thirty-seven minutes left.
+dur_38	thirty-eight minutes,
+cnt_38	Thirty-eight minutes.
+left_38	Thirty-eight minutes left.
+dur_39	thirty-nine minutes,
+cnt_39	Thirty-nine minutes.
+left_39	Thirty-nine minutes left.
+dur_40	forty minutes,
+cnt_40	Forty minutes.
+left_40	Forty minutes left.
+dur_41	forty-one minutes,
+cnt_41	Forty-one minutes.
+left_41	Forty-one minutes left.
+dur_42	forty-two minutes,
+cnt_42	Forty-two minutes.
+left_42	Forty-two minutes left.
+dur_43	forty-three minutes,
+cnt_43	Forty-three minutes.
+left_43	Forty-three minutes left.
+dur_44	forty-four minutes,
+cnt_44	Forty-four minutes.
+left_44	Forty-four minutes left.
+dur_45	forty-five minutes,
+cnt_45	Forty-five minutes.
+left_45	Forty-five minutes left.
+dur_46	forty-six minutes,
+cnt_46	Forty-six minutes.
+left_46	Forty-six minutes left.
+dur_47	forty-seven minutes,
+cnt_47	Forty-seven minutes.
+left_47	Forty-seven minutes left.
+dur_48	forty-eight minutes,
+cnt_48	Forty-eight minutes.
+left_48	Forty-eight minutes left.
+dur_49	forty-nine minutes,
+cnt_49	Forty-nine minutes.
+left_49	Forty-nine minutes left.
+dur_50	fifty minutes,
+cnt_50	Fifty minutes.
+left_50	Fifty minutes left.
+dur_51	fifty-one minutes,
+cnt_51	Fifty-one minutes.
+left_51	Fifty-one minutes left.
+dur_52	fifty-two minutes,
+cnt_52	Fifty-two minutes.
+left_52	Fifty-two minutes left.
+dur_53	fifty-three minutes,
+cnt_53	Fifty-three minutes.
+left_53	Fifty-three minutes left.
+dur_54	fifty-four minutes,
+cnt_54	Fifty-four minutes.
+left_54	Fifty-four minutes left.
+dur_55	fifty-five minutes,
+cnt_55	Fifty-five minutes.
+left_55	Fifty-five minutes left.
+dur_56	fifty-six minutes,
+cnt_56	Fifty-six minutes.
+left_56	Fifty-six minutes left.
+dur_57	fifty-seven minutes,
+cnt_57	Fifty-seven minutes.
+left_57	Fifty-seven minutes left.
+dur_58	fifty-eight minutes,
+cnt_58	Fifty-eight minutes.
+left_58	Fifty-eight minutes left.
+dur_59	fifty-nine minutes,
+cnt_59	Fifty-nine minutes.
+left_59	Fifty-nine minutes left.
+dur_60	sixty minutes,
+cnt_60	Sixty minutes.
+left_60	Sixty minutes left.
+dur_1h	a minute and a half,
+left_1h	A minute and a half left.
+dur_2h	two and a half minutes,
+left_2h	Two and a half minutes left.
+dur_3h	three and a half minutes,
+left_3h	Three and a half minutes left.
+dur_4h	four and a half minutes,
+left_4h	Four and a half minutes left.
+dur_5h	five and a half minutes,
+left_5h	Five and a half minutes left.
+dur_6h	six and a half minutes,
+left_6h	Six and a half minutes left.
+dur_7h	seven and a half minutes,
+left_7h	Seven and a half minutes left.
+dur_8h	eight and a half minutes,
+left_8h	Eight and a half minutes left.
+dur_9h	nine and a half minutes,
+left_9h	Nine and a half minutes left.
+dur_10h	ten and a half minutes,
+left_10h	Ten and a half minutes left.
+dur_11h	eleven and a half minutes,
+left_11h	Eleven and a half minutes left.
+dur_12h	twelve and a half minutes,
+left_12h	Twelve and a half minutes left.
+dur_13h	thirteen and a half minutes,
+left_13h	Thirteen and a half minutes left.
+dur_14h	fourteen and a half minutes,
+left_14h	Fourteen and a half minutes left.
+dur_15h	fifteen and a half minutes,
+left_15h	Fifteen and a half minutes left.
+dur_16h	sixteen and a half minutes,
+left_16h	Sixteen and a half minutes left.
+dur_17h	seventeen and a half minutes,
+left_17h	Seventeen and a half minutes left.
+dur_18h	eighteen and a half minutes,
+left_18h	Eighteen and a half minutes left.
+dur_19h	nineteen and a half minutes,
+left_19h	Nineteen and a half minutes left.
+dur_20h	twenty and a half minutes,
+left_20h	Twenty and a half minutes left.
+dur_21h	twenty-one and a half minutes,
+left_21h	Twenty-one and a half minutes left.
+dur_22h	twenty-two and a half minutes,
+left_22h	Twenty-two and a half minutes left.
+dur_23h	twenty-three and a half minutes,
+left_23h	Twenty-three and a half minutes left.
+dur_24h	twenty-four and a half minutes,
+left_24h	Twenty-four and a half minutes left.
+dur_25h	twenty-five and a half minutes,
+left_25h	Twenty-five and a half minutes left.
+dur_26h	twenty-six and a half minutes,
+left_26h	Twenty-six and a half minutes left.
+dur_27h	twenty-seven and a half minutes,
+left_27h	Twenty-seven and a half minutes left.
+dur_28h	twenty-eight and a half minutes,
+left_28h	Twenty-eight and a half minutes left.
+dur_29h	twenty-nine and a half minutes,
+left_29h	Twenty-nine and a half minutes left.
+dur_30h	thirty and a half minutes,
+left_30h	Thirty and a half minutes left.
+t180	Three minutes.
+t210	Three thirty.
+t240	Four minutes.
+t270	Four thirty.
+t300	Five minutes.
+t330	Five thirty.
+t360	Six minutes.
+t390	Six thirty.
+t420	Seven minutes.
+t450	Seven thirty.
+t480	Eight minutes.
+t510	Eight thirty.
+t540	Nine minutes.
+t570	Nine thirty.
+t600	Ten minutes.
+sp_3_0	three.
+sp_3_1	three point one.
+sp_3_2	three point two.
+sp_3_3	three point three.
+sp_3_4	three point four.
+sp_3_5	three point five.
+sp_3_6	three point six.
+sp_3_7	three point seven.
+sp_3_8	three point eight.
+sp_3_9	three point nine.
+sp_4_0	four.
+sp_4_1	four point one.
+sp_4_2	four point two.
+sp_4_3	four point three.
+sp_4_4	four point four.
+sp_4_5	four point five.
+sp_4_6	four point six.
+sp_4_7	four point seven.
+sp_4_8	four point eight.
+sp_4_9	four point nine.
+sp_5_0	five.
+sp_5_1	five point one.
+sp_5_2	five point two.
+sp_5_3	five point three.
+sp_5_4	five point four.
+sp_5_5	five point five.
+sp_5_6	five point six.
+sp_5_7	five point seven.
+sp_5_8	five point eight.
+sp_5_9	five point nine.
+sp_6_0	six.
+sp_6_1	six point one.
+sp_6_2	six point two.
+sp_6_3	six point three.
+sp_6_4	six point four.
+sp_6_5	six point five.
+sp_6_6	six point six.
+sp_6_7	six point seven.
+sp_6_8	six point eight.
+sp_6_9	six point nine.
+sp_7_0	seven.
+sp_7_1	seven point one.
+sp_7_2	seven point two.
+sp_7_3	seven point three.
+sp_7_4	seven point four.
+sp_7_5	seven point five.
+sp_7_6	seven point six.
+sp_7_7	seven point seven.
+sp_7_8	seven point eight.
+sp_7_9	seven point nine.
+sp_8_0	eight.
+sp_8_1	eight point one.
+sp_8_2	eight point two.
+sp_8_3	eight point three.
+sp_8_4	eight point four.
+sp_8_5	eight point five.
+sp_8_6	eight point six.
+sp_8_7	eight point seven.
+sp_8_8	eight point eight.
+sp_8_9	eight point nine.
+sp_9_0	nine.
+sp_9_1	nine point one.
+sp_9_2	nine point two.
+sp_9_3	nine point three.
+sp_9_4	nine point four.
+sp_9_5	nine point five.
+sp_9_6	nine point six.
+sp_9_7	nine point seven.
+sp_9_8	nine point eight.
+sp_9_9	nine point nine.
+sp_10_0	ten.
+sp_10_1	ten point one.
+sp_10_2	ten point two.
+sp_10_3	ten point three.
+sp_10_4	ten point four.
+sp_10_5	ten point five.
+sp_10_6	ten point six.
+sp_10_7	ten point seven.
+sp_10_8	ten point eight.
+sp_10_9	ten point nine.
+sp_11_0	eleven.
+sp_11_1	eleven point one.
+sp_11_2	eleven point two.
+sp_11_3	eleven point three.
+sp_11_4	eleven point four.
+sp_11_5	eleven point five.
+sp_11_6	eleven point six.
+sp_11_7	eleven point seven.
+sp_11_8	eleven point eight.
+sp_11_9	eleven point nine.
+sp_12_0	twelve.
+sp_12_1	twelve point one.
+sp_12_2	twelve point two.
+sp_12_3	twelve point three.
+sp_12_4	twelve point four.
+sp_12_5	twelve point five.
+sp_12_6	twelve point six.
+sp_12_7	twelve point seven.
+sp_12_8	twelve point eight.
+sp_12_9	twelve point nine.
+sp_13_0	thirteen.

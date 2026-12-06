@@ -52,6 +52,18 @@ public class MainActivity extends Activity {
         top.setGravity(Gravity.CENTER_HORIZONTAL);
         root.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
+        // язык голоса: нажатие переключает авто → русский → English и даёт пробную фразу
+        voiceBtn = text(14, GRAY, false);
+        voiceBtn.setGravity(Gravity.END); voiceBtn.setPadding(0, 0, 0, 8);
+        voiceBtn.setOnClickListener(v -> {
+            String s = CoachService.voiceSetting(this);
+            String n = "auto".equals(s) ? "ru" : "ru".equals(s) ? "en" : "auto";
+            getSharedPreferences(CoachService.VOICE_PREFS, MODE_PRIVATE).edit().putString(CoachService.VOICE_LANG, n).apply();
+            showVoice(); send("voice");
+        });
+        showVoice();
+        root.addView(voiceBtn, 0, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         stateView = text(14, GRAY, false);
         phaseView = text(34, Color.WHITE, true);
         zoneView = text(20, Color.WHITE, true);
@@ -128,6 +140,13 @@ public class MainActivity extends Activity {
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
         send("sensors");   // права выданы — запускаем поиск датчика заново
+    }
+
+    TextView voiceBtn;
+    void showVoice() {
+        String s = CoachService.voiceSetting(this);
+        voiceBtn.setText("голос / voice: " + ("ru".equals(s) ? "русский" : "en".equals(s) ? "English"
+                : "авто / auto (" + (CoachService.voiceEn(this) ? "English" : "русский") + ")"));
     }
 
     TextView text(int sp, int color, boolean bold) {

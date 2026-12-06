@@ -12,6 +12,9 @@
                                            движком Piper (https://github.com/rhasspy/piper, ставите сами)
                                            и ffmpeg; MODEL -- путь к русской модели .onnx.
                                            Уже существующие файлы пропускаются.
+  python make_voice.py --lang en [--audio MODEL]
+                                        -- то же по-английски: phrases_en.tsv и voice_en/<ключ>.ogg
+                                           (приложение берёт их, если язык телефона не русский).
 Модели и аудио в репозиторий не входят. Любой другой движок можно подключить, заменив функцию synth().
 """
 import argparse
@@ -128,23 +131,117 @@ def build():
     return P
 
 
+EN_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+           "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def en_words(n):
+    if n < 20:
+        return EN_ONES[n]
+    if n < 100:
+        return EN_TENS[n // 10] + ("" if n % 10 == 0 else "-" + EN_ONES[n % 10])
+    return EN_ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + en_words(n % 100))
+
+
+def en_min(n):
+    return "minute" if n == 1 else "minutes"
+
+
+def build_en():
+    """Те же ключи, что в build(), по-английски (phrases_en.tsv, голос voice_en/)."""
+    P = {
+        "hr_ok": "Heart rate sensor connected.",
+        "hr_none": "No heart rate sensor.",
+        "foot_ok": "Foot pod connected.",
+        "foot_none": "Foot pod not found. Stomp a little.",
+        "foot_lost": "Foot pod lost.",
+        "no_hr": "No heart rate. Check the sensor.",
+        "prep": "Let's begin. Get ready.",
+        "go": "Go!",
+        "pause": "Paused.",
+        "resume": "Let's continue.",
+        "c3": "Three,", "c2": "two,", "c1": "one,",
+        "work_go": "Work!", "rest_go": "Rest!", "cool_go": "Cool-down. Well done!",
+        "steady_go": "Main set. Zone two.",
+        "test_go": "Speed test. I call the speed, you set it.",
+        "calib_go": "Calibration. I call the speed, you set it.",
+        "set": "Set",
+        "ease1": "Ease off, above zone one.",
+        "push": "Push! You're below zone three.",
+        "ease": "Ease off a little, above zone three.",
+        "push2": "Push a bit, below zone two.",
+        "ease2": "Ease off, above zone two.",
+        "inzone": "Great, you're in the zone. Hold it.",
+        "m_lie": "Morning check. Lie down.",
+        "m_go": "Measuring. Lie still and breathe normally.",
+        "m2": "Two minutes.", "m1": "One minute.",
+        "m_done": "Measurement done.",
+        "m_skip": "Skipping the measurement.",
+        "end": "Workout complete. Great job!",
+        "stop": "Stop.",
+        "sum": "Time in zones.", "sz3": "Zone three,", "sz2": "zone two,", "sz1": "zone one,", "min": "minutes.",
+        "rem_60": "One minute left.", "rem_30": "Thirty seconds left.", "rem_20": "Twenty seconds left.",
+        "next_end": "Next, end of workout.", "spd": "speed", "half": "Halfway.",
+        "nx_warm": "Next, warm-up, zone one,", "nx_warm0": "Next, warm-up,",
+        "nx_steady": "Next, main set, zone two,", "nx_work": "Next, work, zone three,",
+        "nx_rest": "Next, rest, zone one,", "nx_rest0": "Next, rest,",
+        "nx_cool": "Next, cool-down, zone one,", "nx_cool0": "Next, cool-down,",
+        "nx_control": "Next, control step,", "nx_last": "Next, final step,",
+        "t30": "Thirty seconds.", "t60": "One minute.", "t90": "One thirty.", "t120": "Two minutes.", "t150": "Two thirty.",
+    }
+    for n in range(0, 221):
+        P["n_%d" % n] = en_words(n)
+    for i in range(1, 13):
+        P["nx_step_%d" % i] = "Next, step %s," % en_words(i)
+    for n in range(1, 61):
+        P["dur_%d" % n] = "%s %s," % (en_words(n), en_min(n))
+        P["cnt_%d" % n] = "%s %s." % (en_words(n).capitalize(), en_min(n))
+        P["left_%d" % n] = "%s %s left." % (en_words(n).capitalize(), en_min(n))
+    for n in range(1, 31):
+        P["dur_%dh" % n] = "a minute and a half," if n == 1 else "%s and a half minutes," % en_words(n)
+        P["left_%dh" % n] = "A minute and a half left." if n == 1 else "%s and a half minutes left." % en_words(n).capitalize()
+    for el in range(180, 601, 30):
+        m, s = divmod(el, 60)
+        P["t%d" % el] = ("%s minutes." % en_words(m).capitalize()) if s == 0 else "%s thirty." % en_words(m).capitalize()
+    for t in range(30, 131):         # скорости: «six.», «six point five.»
+        a, b = divmod(t, 10)
+        P["sp_%d_%d" % (a, b)] = en_words(a) + ("." if b == 0 else " point %s." % en_words(b))
+    return P
+
+
+_voice = {}
+
+
 def synth(model, text, wav):
-    subprocess.run(["piper", "--model", model, "--output_file", wav], input=text.encode("utf-8"), check=True)
+    # piper-tts из pip (pip install piper-tts): модель грузится один раз на все фразы
+    import wave
+    from piper import PiperVoice
+    if model not in _voice:
+        _voice[model] = PiperVoice.load(model)
+    with wave.open(wav, "wb") as w:
+        _voice[model].synthesize_wav(text, w)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--audio", metavar="MODEL", help="путь к модели Piper (.onnx): записать voice/<ключ>.ogg")
+    ap.add_argument("--lang", choices=["ru", "en"], default="ru",
+                    help="ru: phrases.tsv и voice/; en: phrases_en.tsv и voice_en/ (английский телефон)")
+    ap.add_argument("--audio", metavar="MODEL", help="путь к модели Piper (.onnx): записать голос в voice/ или voice_en/")
     ap.add_argument("--assets", default=ASSETS, help="папка assets приложения")
+    ap.add_argument("--tempo", help="ускорение записи (ffmpeg atempo); по умолчанию 1.15 для ru, 1.1 для en")
     a = ap.parse_args()
-    P = build()
+    en = a.lang == "en"
+    a.tempo = a.tempo or ("1.1" if en else "1.15")
+    P = build_en() if en else build()
     os.makedirs(a.assets, exist_ok=True)
-    with open(os.path.join(a.assets, "phrases.tsv"), "w", encoding="utf-8", newline="\n") as f:
+    tsv = "phrases_en.tsv" if en else "phrases.tsv"
+    with open(os.path.join(a.assets, tsv), "w", encoding="utf-8", newline="\n") as f:
         for k, t in P.items():
             f.write("%s\t%s\n" % (k, t))
-    print("phrases.tsv:", len(P))
+    print(tsv + ":", len(P))
     if a.audio:
-        out = os.path.join(a.assets, "voice")
+        out = os.path.join(a.assets, "voice_en" if en else "voice")
         os.makedirs(out, exist_ok=True)
         tmp = os.path.join(out, "_t.wav")
         for k, t in P.items():
@@ -152,7 +249,7 @@ def main():
             if os.path.exists(dst):
                 continue
             synth(a.audio, t, tmp)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", "atempo=1.15",
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", "atempo=%s" % a.tempo,
                             "-c:a", "libvorbis", "-q:a", "8", dst], check=True)
         os.remove(tmp)
         print("ogg готово")

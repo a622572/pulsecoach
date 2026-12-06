@@ -154,6 +154,7 @@ public class CoachService extends Service {
         }
         if (!alive) wakeUp();
         if ("sensors".equals(mode)) ensureSensors();
+        if ("voice".equals(mode) && !programOn && !measOn && !speaking()) { q.clear(); say("inzone"); }   // язык сменили — пробная фраза
         if ("go".equals(mode)) go();
         else if ("pause".equals(mode)) pause();
         else if ("stop".equals(mode)) stopAll();
@@ -473,11 +474,31 @@ public class CoachService extends Service {
 
     boolean speaking() { return mp != null || ttsBusy; }
 
+    /** Язык голоса: настройка «auto / ru / en» (кнопка вверху экрана). auto — по языку телефона:
+     *  русский — phrases.tsv и voice/, любой другой — английский (phrases_en.tsv, voice_en/). */
+    static final String VOICE_PREFS = "voice", VOICE_LANG = "voice_lang";
+    static String voiceSetting(Context c) { return c.getSharedPreferences(VOICE_PREFS, MODE_PRIVATE).getString(VOICE_LANG, "auto"); }
+    static boolean voiceEn(Context c) {
+        String s = voiceSetting(c);
+        return "auto".equals(s) ? !"ru".equals(Locale.getDefault().getLanguage()) : "en".equals(s);
+    }
+    boolean EN; String PHRASES = "phrases.tsv", VOICE_DIR = "voice/"; boolean langSet = false;
+    /** Перечитать язык; если сменился — сбросить таблицу фраз и синтезатор, чтобы взять новый язык. */
+    void checkLang() {
+        boolean en = voiceEn(this);
+        if (langSet && en == EN) return;
+        langSet = true; EN = en;
+        PHRASES = en ? "phrases_en.tsv" : "phrases.tsv"; VOICE_DIR = en ? "voice_en/" : "voice/";
+        phrases = null;
+        if (tts != null && !ttsBusy) { try { tts.shutdown(); } catch (Exception ignored) {} tts = null; ttsReady = false; }
+        ttsFailed = false;
+    }
+
     /** Таблица «ключ -> текст» из assets/phrases.tsv (ключ, табуляция, текст). */
     String phraseText(String key) {
         if (phrases == null) {
             phrases = new java.util.HashMap<>();
-            try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open("phrases.tsv"), java.nio.charset.StandardCharsets.UTF_8))) {
+            try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open(PHRASES), java.nio.charset.StandardCharsets.UTF_8))) {
                 String line;
                 while ((line = r.readLine()) != null) {
                     int t = line.indexOf('\t');
@@ -492,7 +513,7 @@ public class CoachService extends Service {
         if (tts != null || ttsFailed) return;
         tts = new android.speech.tts.TextToSpeech(this, status -> {
             if (status != android.speech.tts.TextToSpeech.SUCCESS) { ttsFailed = true; try { tts.shutdown(); } catch (Exception ignored) {} tts = null; h.post(this::playNext); return; }
-            int r = tts.setLanguage(new Locale("ru", "RU"));
+            int r = tts.setLanguage(EN ? Locale.US : new Locale("ru", "RU"));
             if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) { ttsFailed = true; }
             else {
                 tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
@@ -531,6 +552,7 @@ public class CoachService extends Service {
     void say(String... keys) {
         if (quiet != null && quiet.inCall) { for (String k : keys) plog(k, "skip_call"); return; }   // во время разговора молчу
         lastSaid = String.join(" ", keys);
+        if (!speaking() && q.isEmpty()) checkLang();   // язык меняем только между фразами
         for (String k : keys) q.add(k);
         if (!speaking()) h.post(this::playNext);
     }
@@ -541,7 +563,7 @@ public class CoachService extends Service {
         String k = q.peek();
         if (k == null) { if (focus) { am.abandonAudioFocus(null); focus = false; } return; }
         android.content.res.AssetFileDescriptor fd0 = null;
-        try { fd0 = getAssets().openFd("voice/" + k + ".ogg"); } catch (Exception e) { fd0 = null; }
+        try { fd0 = getAssets().openFd(VOICE_DIR + k + ".ogg"); } catch (Exception e) { fd0 = null; }
         if (fd0 == null) {   // записи нет — говорим синтезатором
             if (tts == null && !ttsFailed) { initTts(); return; }   // ключ остаётся в очереди, playNext вызовет сам TTS после готовности
             if (!ttsFailed && !ttsReady) return;
